@@ -96,8 +96,7 @@ export const useContactForm = (initialState: FormState) => {
 
     try {
       // Die URL unseres Backend-API-Endpunkts
-      const apiUrl = 'http://localhost:3001/api/contact';
-
+const apiUrl = `${import.meta.env.VITE_API_URL}/api/contact`;
       // Sende die Daten an das Backend mit der 'fetch' API
       const response = await fetch(apiUrl, {
         method: 'POST',
