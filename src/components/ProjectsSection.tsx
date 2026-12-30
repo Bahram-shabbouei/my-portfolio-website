@@ -29,7 +29,7 @@ const projects: Project[] = [
     id: 3,
     title: "Persönliche Portfolio-Website (Dieses Projekt)",
     role: "Full-Stack Entwickler (React, Node.js)",
-    description: "Eigenständige Konzeption und Entwicklung dieser Single-Page-Application. Das Frontend wurde mit React, TypeScript und Vite realisiert. Das separate Backend auf Basis von Node.js/Express verarbeitet API-Anfragen, speichert Daten in einer SQLite-Datenbank und versendet automatisierte E-Mails.",
+    description: "Eigenständige Konzeption und Entwicklung dieser Single-Page-Application. Das Frontend wurde mit React, TypeScript und Vite realisiert. Das separate Backend auf Basis von Node.js/Express prüft die Eingaben des Kontaktformulars, begrenzt Missbrauch und leitet Nachrichten per E-Mail weiter.",
     imageUrl: `${import.meta.env.BASE_URL}project-preview2.png`,
     //projectUrl: "https://bahram-shabbouei.github.io/my-portfolio-website/", // when Project deployed can be used. 
     repoUrl: "https://github.com/Bahram-shabbouei/my-portfolio-website"

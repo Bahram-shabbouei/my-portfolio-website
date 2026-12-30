@@ -84,6 +84,7 @@ const Layout: React.FC = () => {
             ))}
           </div>
           <p>© {new Date().getFullYear()} Bahram Shabbouei Hagh.</p>
+          <Link to="/datenschutz" className={styles.footerLink}>Datenschutz</Link>
         </div>
       </footer>
     </div>

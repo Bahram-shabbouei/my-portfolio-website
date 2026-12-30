@@ -1,6 +1,8 @@
 // src/components/FullContactForm.tsx
 import React from 'react';
 import { useContactForm } from '../hooks/useContactForm';
+import Honeypot from './Honeypot';
+import PrivacyHint from './PrivacyHint';
 import styles from './ContactForm.module.css';
 
 const FullContactForm: React.FC = () => {
@@ -9,6 +11,7 @@ const FullContactForm: React.FC = () => {
     formData, 
     errors, 
     isSubmitting,  // Wird jetzt verwendet
+    isSlow,
     submitStatus,  // Wird jetzt verwendet
     handleChange, 
     handleSubmit 
@@ -72,9 +75,16 @@ const FullContactForm: React.FC = () => {
       {/* ========================================================== */}
       {/* == DIESER BLOCK WURDE ANGEPASST, UM isSubmitting ZU NUTZEN == */}
       {/* ========================================================== */}
+      <Honeypot value={formData.website || ''} onChange={handleChange} />
       <button type="submit" className={styles.submitButton} disabled={isSubmitting}>
         {isSubmitting ? 'Wird gesendet...' : 'Nachricht senden'}
       </button>
+      {isSlow && (
+        <p className={styles.waitHint} role="status">
+          Der Server wird gestartet. Das kann bis zu einer Minute dauern, bitte lassen Sie die Seite geöffnet.
+        </p>
+      )}
+      <PrivacyHint />
     </form>
   );
 };

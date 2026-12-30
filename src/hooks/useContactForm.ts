@@ -1,6 +1,12 @@
 // src/hooks/useContactForm.ts
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
+// Lokal läuft das Backend auf Port 3001, online kommt die Adresse aus VITE_API_URL
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+
+// So lange dauert eine normale Antwort höchstens. Danach startet der Server vermutlich gerade.
+const SLOW_AFTER_MS = 4000;
 
 // Definiert die Struktur der Formulardaten.
 // Optionale Felder sind mit '?' markiert.
@@ -10,6 +16,7 @@ interface FormState {
   message: string;
   phone?: string;
   address?: string;
+  website?: string; // Bot-Falle, siehe Honeypot.tsx
 }
 
 // Definiert die Struktur für mögliche Validierungsfehler.
@@ -28,7 +35,14 @@ export const useContactForm = (initialState: FormState) => {
   const [formData, setFormData] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [isSlow, setIsSlow] = useState<boolean>(false);
   const [submitStatus, setSubmitStatus] = useState<'success' | 'error' | null>(null);
+
+  // Der kostenlose Server schläft bei Inaktivität. Beim Öffnen der Seite wecken,
+  // damit er bereit ist, wenn das Formular ausgefüllt wurde.
+  useEffect(() => {
+    fetch(`${API_URL}/api/health`).catch(() => {});
+  }, []);
 
   // === FUNKTIONEN ===
 
@@ -88,15 +102,15 @@ export const useContactForm = (initialState: FormState) => {
     
     // Führe die Anfrage nur aus, wenn die Validierung erfolgreich ist
     if (!validate()) {
-      console.log("Validierung fehlgeschlagen. Senden abgebrochen.");
       return;
     }
     
     setIsSubmitting(true); // Deaktiviert den Senden-Button
+    const slowTimer = setTimeout(() => setIsSlow(true), SLOW_AFTER_MS);
 
     try {
       // Die URL unseres Backend-API-Endpunkts
-const apiUrl = `${import.meta.env.VITE_API_URL}/api/contact`;
+      const apiUrl = `${API_URL}/api/contact`;
       // Sende die Daten an das Backend mit der 'fetch' API
       const response = await fetch(apiUrl, {
         method: 'POST',
@@ -114,9 +128,6 @@ const apiUrl = `${import.meta.env.VITE_API_URL}/api/contact`;
       }
       
       // Wenn die Anfrage erfolgreich war
-      const result = await response.json();
-      console.log('Erfolgreiche Antwort vom Backend:', result);
-      
       setSubmitStatus('success');
       setFormData(initialState); // Setzt das Formular auf seinen ursprünglichen Zustand zurück
 
@@ -127,6 +138,8 @@ const apiUrl = `${import.meta.env.VITE_API_URL}/api/contact`;
     
     } finally {
       // Dieser Block wird immer ausgeführt, egal ob Erfolg oder Fehler
+      clearTimeout(slowTimer);
+      setIsSlow(false);
       setIsSubmitting(false); // Aktiviert den Senden-Button wieder
     }
   };
@@ -136,6 +149,7 @@ const apiUrl = `${import.meta.env.VITE_API_URL}/api/contact`;
     formData,
     errors,
     isSubmitting,
+    isSlow,
     submitStatus,
     handleChange,
     handleSubmit,

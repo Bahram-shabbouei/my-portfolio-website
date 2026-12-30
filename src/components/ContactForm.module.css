@@ -86,3 +86,20 @@
   background-color: #fee2e2; /* red-100 */
   color: #991b1b; /* red-800 */
 }
+
+/* Aus dem sichtbaren Bereich geschoben, siehe Honeypot.tsx */
+.honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+.waitHint,
+.privacyHint {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: #475569;
+}
+
+.privacyHint a {
+  color: #0369a1;
+}

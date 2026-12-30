@@ -1,6 +1,8 @@
 // src/components/ShortContactForm.tsx
 import React from 'react';
 import { useContactForm } from '../hooks/useContactForm';
+import Honeypot from './Honeypot';
+import PrivacyHint from './PrivacyHint';
 import styles from './ContactForm.module.css'; // Wir können die Stile des großen Formulars wiederverwenden!
 
 const ShortContactForm: React.FC = () => {
@@ -10,6 +12,7 @@ const ShortContactForm: React.FC = () => {
     formData,
     errors,
     isSubmitting,
+    isSlow,
     submitStatus,
     handleChange,
     handleSubmit,
@@ -61,9 +64,16 @@ const ShortContactForm: React.FC = () => {
         {errors.email && <p className={styles.errorMessage}>{errors.email}</p>}
       </div>
 
+      <Honeypot value={formData.website || ''} onChange={handleChange} />
       <button type="submit" className={styles.submitButton} disabled={isSubmitting}>
         {isSubmitting ? 'Wird gesendet...' : 'Anfrage senden'}
       </button>
+      {isSlow && (
+        <p className={styles.waitHint} role="status">
+          Der Server wird gestartet. Das kann bis zu einer Minute dauern, bitte lassen Sie die Seite geöffnet.
+        </p>
+      )}
+      <PrivacyHint />
     </form>
   );
 };

@@ -2,6 +2,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import PortfolioPage from './pages/PortfolioPage';
 import FullContactPage from './pages/FullContactPage';
+import PrivacyPage from './pages/PrivacyPage';
 import Layout from './components/Layout';
 // Relative path for the contact page route.
 const CONTACT_ROUTE_PATH = 'kontakt';
@@ -23,6 +24,7 @@ function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<PortfolioPage />} />
           <Route path={CONTACT_ROUTE_PATH} element={<FullContactPage />} />
+          <Route path="datenschutz" element={<PrivacyPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

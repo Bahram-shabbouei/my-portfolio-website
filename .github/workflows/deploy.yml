@@ -61,7 +61,15 @@ jobs:
       # Schritt 6: Die statische Website bauen (führt 'pnpm run build' aus)
       # Dieser Befehl erstellt den 'dist'-Ordner
       - name: Build Static Site
-        run: pnpm run build
+        env:
+          # GitHub: Settings > Secrets and variables > Actions > Variables
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+        run: |
+          if [ -z "$VITE_API_URL" ]; then
+            echo "::error::Die Variable VITE_API_URL fehlt (Adresse des Backends)."
+            exit 1
+          fi
+          pnpm run build
 
       # GitHub Pages kennt keine SPA-Routen: 404.html lädt die App auch bei /kontakt
       - name: Add SPA fallback
