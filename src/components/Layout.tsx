@@ -1,11 +1,11 @@
 // src/components/Layout.tsx (FINALE VERSION)
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import styles from './Layout.module.css';
 
 // Importiere die Icons und den Typ
 import type { SocialLink } from '../types/socials';
-import { FaLinkedin, FaGithub, FaXingSquare } from 'react-icons/fa';
+import { FaBars, FaGithub, FaLinkedin, FaTimes, FaXingSquare } from 'react-icons/fa';
 
 // === DATEN AN EINER STELLE ===
 const navLinks = [
@@ -26,6 +26,7 @@ const socialLinks: SocialLink[] = [
 const Layout: React.FC = () => {
   const { hash, key } = useLocation();
   const navigationType = useNavigationType();
+  const [isMenuOpen, setIsMenuOpen] = useState(false); // nur auf schmalen Bildschirmen sichtbar
 
   // Scrollt zum Abschnitt aus der URL (z.B. /#projekte), auch von /kontakt aus.
   // Seiten ohne Hash beginnen oben; bei Zurück/Vor behält der Browser die Position.
@@ -41,12 +42,23 @@ const Layout: React.FC = () => {
     <div>
       <header className={styles.header}>
         <nav className={`${styles.nav} container`}>
-          <ul className={styles.navList}>
+          <button
+            type="button"
+            className={styles.menuButton}
+            aria-label={isMenuOpen ? 'Menü schließen' : 'Menü öffnen'}
+            aria-expanded={isMenuOpen}
+            aria-controls="main-menu"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            {isMenuOpen ? <FaTimes /> : <FaBars />}
+          </button>
+          <ul id="main-menu" className={`${styles.navList} ${isMenuOpen ? styles.navListOpen : ''}`}>
             {navLinks.map((link) => (
               <li key={link.label}>
                 <Link
                   to={{ pathname: "/", hash: link.href }}
                   className={styles.navLink}
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   {link.label}
                 </Link>

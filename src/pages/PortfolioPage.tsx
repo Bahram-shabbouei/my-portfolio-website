@@ -22,7 +22,7 @@ const heroData = {
   name: "Bahram Shabbouei Hagh",
   title: "Webentwickler & Elektroingenieur",
   // Wir nehmen hier den ersten Satz aus deinem "Über mich"-Text als Intro
-  intro: "Als engagierter und zielstrebiger Fachmann mit einem soliden technischen Fundament, strebe ich danach, meine Karriere in der dynamischen Welt der Webentwicklung fortzusetzen.", imageUrl: `${import.meta.env.BASE_URL}profile.jpg` };
+  intro: "Als engagierter und zielstrebiger Fachmann mit einem soliden technischen Fundament, strebe ich danach, meine Karriere in der dynamischen Welt der Webentwicklung fortzusetzen.", imageUrl: `${import.meta.env.BASE_URL}portrait.jpg` };
 const aboutMeText = [
   "Als engagierter und zielstrebiger Fachmann mit einem soliden technischen Fundament bin ich bestrebt, meine Karriere in der dynamischen Welt der Webentwicklung und Cloud-Technologien fortzusetzen. Ursprünglich als Elektroingenieur ausgebildet, habe ich wertvolle Erfahrungen in der Qualitätskontrolle und Projektüberwachung im Anlagenbau gesammelt und war verantwortlich für die termingerechte Umsetzung komplexer Vorhaben.",
   "Meine ausgeprägte Leidenschaft für Technologie und digitale Innovation hat mich dazu bewogen, mich intensiv im Bereich der modernen Webentwicklung und Cloud-Technologien weiterzubilden. Aktuell vertiefe ich meine Kenntnisse bei Techstarter Berlin und arbeite aktiv daran, meine Fähigkeiten in diesem zukunftsorientierten Feld auszubauen.",

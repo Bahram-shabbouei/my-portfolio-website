@@ -111,3 +111,49 @@
 .footerLink {
   color: #cbd5e1;
 }
+
+
+.menuButton {
+  display: none;
+}
+
+/* Schmale Bildschirme: Links in ein aufklappbares Menü */
+@media (max-width: 800px) {
+  .menuButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: -0.625rem;
+    background: none;
+    border: none;
+    color: #334155;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  .navList {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 1rem 1rem;
+    background-color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .navListOpen {
+    display: flex;
+  }
+
+  .navLink {
+    display: block;
+    padding: 0.75rem 0;
+  }
+}

@@ -103,8 +103,15 @@
     left: 0;
   }
 
-  .dot {
+  .left .dot,
+  .right .dot {
+    right: auto;
     left: 20px; /* Punkt auf die linke Seite verschieben */
+  }
+
+  .content {
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 
   .content::after {
