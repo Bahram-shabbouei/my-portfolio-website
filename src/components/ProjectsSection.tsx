@@ -12,15 +12,14 @@ const projects: Project[] = [
     role: "Lead-Entwickler (UI, State Management, CRUD)",
     description: "Ein agiles Projekt zur Erstellung einer To-Do-Anwendung, das ich ganzheitlich entwickelte. Meine Aufgaben umfassten die Entwicklung von UI-Komponenten, die Verwaltung des Anwendungszustands und die Implementierung von CRUD-Operationen (Create, Read, Update, Delete) für Aufgaben. Das Projekt wurde nach den Prinzipien von Scrum mit Sprints, User Stories und einem Product Backlog durchgeführt.",
     imageUrl:`${import.meta.env.BASE_URL}project-preview1.png`,
-    // Hier könntest du einen Link zum GitHub-Repo des Team-Projekts einfügen
-    repoUrl: "https://github.com/dein-team/to-do-app-scrum-projekt" // BITTE ANPASSEN
+    repoUrl: "https://github.com/Bahram-shabbouei/my-smart-productivity-app"
   },
 
   {
     id: 2,
-    title: "Project Naght Crowler (Team-Projekt)",
+    title: "Project Night Crawler (Team-Projekt)",
     role: "Backend-Entwickler (Python, Flask, MongoDB) ",
-    description: "Mitarbeit in einem Team zur Entwicklung einer Webanwendung mit einem Python-Backend. Meine Hauptverantwortung lag in der Implementierung von API-Endpunkten mit dem Flask-Framework und der Anbindung an eine MongoDB-Datenbank zur Datenpersistenz.f",
+    description: "Mitarbeit in einem Team zur Entwicklung einer Webanwendung mit einem Python-Backend. Meine Hauptverantwortung lag in der Implementierung von API-Endpunkten mit dem Flask-Framework und der Anbindung an eine MongoDB-Datenbank zur Datenpersistenz.",
     imageUrl:`${import.meta.env.BASE_URL}project-preview3.png`,
    // projectUrl: "https://Bahram-shabbouei.github.io/my-portfolio-website/", // Dein Live-Link
     repoUrl: "https://github.com/MrRobob/Project-Night-Crawler" // Dein Repo-Link
