@@ -4,7 +4,7 @@ import PortfolioPage from './pages/PortfolioPage';
 import FullContactPage from './pages/FullContactPage';
 import Layout from './components/Layout';
 // Relative path for the contact page route.
-const CONTACT_ROUTE_PATH = 'contact';
+const CONTACT_ROUTE_PATH = 'kontakt';
 /**
  * Returns the base path the router should use.
  * This value comes directly from Vite's `base` config (see vite.config.ts),
@@ -22,7 +22,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<PortfolioPage />} />
-          <Route path="kontakt" element={<FullContactPage />} />
+          <Route path={CONTACT_ROUTE_PATH} element={<FullContactPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

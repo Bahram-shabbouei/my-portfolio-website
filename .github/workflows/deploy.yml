@@ -40,7 +40,7 @@ jobs:
       - name: Setup PNPM
         uses: pnpm/action-setup@v3 # Benutze eine aktuelle Version
         with:
-          version: 8 # oder die Version, die du verwendest
+          version: 10 # pnpm-lock.yaml hat Format 9.0, pnpm 8 kann es nicht lesen
 
       # Schritt 3: Node.js Umgebung einrichten (wird für Vite/React benötigt)
       - name: Setup Node.js
@@ -62,6 +62,10 @@ jobs:
       # Dieser Befehl erstellt den 'dist'-Ordner
       - name: Build Static Site
         run: pnpm run build
+
+      # GitHub Pages kennt keine SPA-Routen: 404.html lädt die App auch bei /kontakt
+      - name: Add SPA fallback
+        run: cp dist/index.html dist/404.html
 
       # Schritt 7: GitHub Pages für das Artefakt-Upload vorbereiten
       - name: Configure GitHub Pages
