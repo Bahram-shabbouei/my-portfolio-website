@@ -47,8 +47,9 @@ const PrivacyPage: React.FC = () => {
           </li>
         </ul>
         <p>
-          Auf dem Server selbst werden die Nachrichten nicht in einer Datenbank gespeichert. Ich lösche sie aus meinem
-          Postfach, sobald die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen.
+          Auf dem Server selbst werden die Nachrichten nicht in einer Datenbank gespeichert. Aus meinem
+          Postfach lösche ich sie spätestens nach sechs Monaten, sofern keine gesetzlichen Aufbewahrungspflichten
+          bestehen.
         </p>
 
         <h3>4. Übermittlung in die USA</h3>
