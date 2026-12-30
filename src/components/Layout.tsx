@@ -1,6 +1,6 @@
 // src/components/Layout.tsx (FINALE VERSION)
-import React from 'react';
-import { Outlet } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Link, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import styles from './Layout.module.css';
 
 // Importiere die Icons und den Typ
@@ -24,14 +24,18 @@ const socialLinks: SocialLink[] = [
 ];
 
 const Layout: React.FC = () => {
-  const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const targetId = href.substring(1);
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const { hash, key } = useLocation();
+  const navigationType = useNavigationType();
+
+  // Scrollt zum Abschnitt aus der URL (z.B. /#projekte), auch von /kontakt aus.
+  // Seiten ohne Hash beginnen oben; bei Zurück/Vor behält der Browser die Position.
+  useEffect(() => {
+    if (hash) {
+      document.getElementById(hash.substring(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (navigationType !== 'POP') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
-  };
+  }, [hash, key, navigationType]);
 
   return (
     <div>
@@ -40,13 +44,12 @@ const Layout: React.FC = () => {
           <ul className={styles.navList}>
             {navLinks.map((link) => (
               <li key={link.label}>
-                <a 
-                  href={link.href} 
+                <Link
+                  to={{ pathname: "/", hash: link.href }}
                   className={styles.navLink}
-                  onClick={(e) => handleScroll(e, link.href)}
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
