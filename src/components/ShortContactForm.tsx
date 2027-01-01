@@ -16,7 +16,6 @@ const ShortContactForm: React.FC = () => {
       form={form}
       submitLabel="Anfrage senden"
       successText="Vielen Dank, Ihre Anfrage wurde gesendet!"
-      errorText="Senden fehlgeschlagen. Bitte versuchen Sie es erneut."
     >
       <FormField id="short-name" name="name" label="Name" value={formData.name} onChange={handleChange} error={errors.name} required />
       <FormField id="short-email" name="email" label="E-Mail" type="email" value={formData.email} onChange={handleChange} error={errors.email} required />

@@ -8,8 +8,15 @@ describe('validateContact', () => {
     expect(validateContact(valid)).toEqual({});
   });
 
+  it.each(["Conan O'Neil", 'Jürgen Müller-Lüdenscheidt', 'بهرام شبویی', 'علی\u200cرضا', 'Łukasz Żółć', 'Dr. Meyer & Co. (Berlin)', '李明'])('akzeptiert den Namen "%s"', (name) => {
+    expect(validateContact({ ...valid, name })).toEqual({});
+  });
+
   it.each([
     ['name', '   '],
+    ['name', '!"§$'],
+    ['name', 'Max <b>'],
+    ['name', '12345'],
     ['email', ''],
     ['email', 'keine-adresse'],
     ['message', ''],

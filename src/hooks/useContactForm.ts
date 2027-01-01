@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { sendContactMessage, wakeServer } from '../services/contactApi';
 import type { ContactData, ContactErrors, SubmitStatus } from '../types/contact';
+import { getContactErrorText } from '../utils/contactErrorText';
 import { validateContact } from '../utils/validateContact';
 
 // So lange dauert eine normale Antwort höchstens. Danach startet der Server vermutlich gerade.
@@ -30,11 +31,11 @@ export function useContactForm(initialData: ContactData) {
 
     try {
       await sendContactMessage(formData);
-      setSubmitStatus('success');
+      setSubmitStatus({ kind: 'success' });
       setFormData(initialData);
     } catch (error) {
       console.error('Fehler beim Senden des Formulars:', error);
-      setSubmitStatus('error');
+      setSubmitStatus({ kind: 'error', text: getContactErrorText(error) });
     } finally {
       clearTimeout(slowTimer);
       setIsSlow(false);

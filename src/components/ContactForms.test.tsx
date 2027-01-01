@@ -41,13 +41,16 @@ describe('Kontaktformulare', () => {
   });
 
   it.each([
-    ['der Server ablehnt', () => fetchMock.mockResolvedValue({ ok: false, status: 429 })],
-    ['der Server nicht erreichbar ist', () => fetchMock.mockRejectedValue(new Error('Netzwerkfehler'))],
-  ])('zeigt einen Fehler und behält den Text, wenn %s', async (_case, makeServerFail) => {
+    ['zu viele Anfragen kamen', '15 Minuten', () => fetchMock.mockResolvedValue({ ok: false, status: 429 })],
+    ['die Eingaben ungültig sind', 'Eingaben', () => fetchMock.mockResolvedValue({ ok: false, status: 400 })],
+    ['der E-Mail-Versand scheitert', 'später erneut', () => fetchMock.mockResolvedValue({ ok: false, status: 502 })],
+    ['die Verbindung fehlt', 'Internetverbindung', () => fetchMock.mockRejectedValue(new TypeError('Failed to fetch'))],
+    ['der Server nicht antwortet', 'antwortet gerade nicht', () => fetchMock.mockRejectedValue(new DOMException('', 'TimeoutError'))],
+  ])('zeigt einen passenden Hinweis und behält den Text, wenn %s', async (_case, expectedText, makeServerFail) => {
     makeServerFail();
     submitFullForm();
 
-    expect((await screen.findByRole('alert')).textContent).toContain('Fehler');
+    expect((await screen.findByRole('alert')).textContent).toContain(expectedText);
     expect(screen.getByLabelText<HTMLTextAreaElement>('Nachricht').value).toBe(MESSAGE);
   });
 

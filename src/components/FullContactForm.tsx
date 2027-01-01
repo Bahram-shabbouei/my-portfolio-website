@@ -16,7 +16,6 @@ const FullContactForm: React.FC = () => {
       form={form}
       submitLabel="Nachricht senden"
       successText="Vielen Dank! Ihre Nachricht wurde erfolgreich gesendet und wird bearbeitet."
-      errorText="Es ist ein Fehler aufgetreten. Bitte versuchen Sie es später erneut."
     >
       <FormField id="name" name="name" label="Name" value={formData.name} onChange={handleChange} error={errors.name} required />
       <FormField id="email" name="email" label="E-Mail" type="email" value={formData.email} onChange={handleChange} error={errors.email} required />

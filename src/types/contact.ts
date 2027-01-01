@@ -11,4 +11,4 @@ export interface ContactData {
 
 export type ContactErrors = Partial<Record<keyof ContactData, string>>;
 
-export type SubmitStatus = 'success' | 'error' | null;
+export type SubmitStatus = { kind: 'success' } | { kind: 'error'; text: string } | null;

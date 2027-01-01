@@ -3,9 +3,16 @@ import type { ContactData, ContactErrors } from '../types/contact';
 
 const MIN_MESSAGE_LENGTH = 10;
 const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
+// Muss zur Prüfung im Backend (validation.ts) passen.
+// Buchstaben aller Sprachen (auch persisch mit Halbabstand), dazu Zeichen wie in "O'Neil", "Müller-Lüdenscheidt" oder "Meyer & Co."
+const NAME_PATTERN = /^[\p{L}\p{M}\p{N}\u200c .,'’&()-]+$/u;
+const TWO_LETTERS = /\p{L}.*\p{L}/u;
 
 function getNameError(name: string): string | undefined {
-  return name.trim() ? undefined : 'Name ist ein Pflichtfeld.';
+  const text = name.trim();
+  if (!text) return 'Name ist ein Pflichtfeld.';
+  if (!NAME_PATTERN.test(text) || !TWO_LETTERS.test(text)) return 'Bitte geben Sie einen gültigen Namen ohne Sonderzeichen ein.';
+  return undefined;
 }
 
 function getEmailError(email: string): string | undefined {

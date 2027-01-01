@@ -7,6 +7,16 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 // Der schlafende Server braucht bis zu einer Minute zum Starten. Danach gilt die Anfrage als gescheitert.
 const REQUEST_TIMEOUT_MS = 90_000;
 
+/** Der Server hat geantwortet, die Anfrage aber nicht angenommen. */
+export class ContactRequestError extends Error {
+  readonly status: number;
+
+  constructor(status: number) {
+    super(`Kontaktanfrage abgelehnt (Status ${status})`);
+    this.status = status;
+  }
+}
+
 /**
  * Weckt den kostenlosen Server, der bei Inaktivität schläft.
  * Ein Fehler ist hier unkritisch, er zeigt sich spätestens beim Absenden.
@@ -25,6 +35,6 @@ export async function sendContactMessage(data: ContactData): Promise<void> {
   });
 
   if (!response.ok) {
-    throw new Error(`Kontaktanfrage abgelehnt (Status ${response.status})`);
+    throw new ContactRequestError(response.status);
   }
 }
