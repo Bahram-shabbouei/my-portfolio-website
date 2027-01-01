@@ -124,13 +124,13 @@ export const educationEvents: TimelineEvent[] = [
   {
     id: 7,
     period: { from: '04/2018', to: '07/2018' },
-    title: { de: 'Deutsch für Zuwanderer B1', en: 'German for immigrants, B1', fa: 'آلمانی برای مهاجران، سطح B1' },
+    title: { de: 'Deutsch für Zuwanderer', en: 'German for immigrants', fa: 'آلمانی برای مهاجران' },
     subtitle: TRAINING,
   },
   {
     id: 8,
     period: { from: '08/2016', to: '08/2017' },
-    title: { de: 'Deutsch für Zuwanderer A2', en: 'German for immigrants, A2', fa: 'آلمانی برای مهاجران، سطح A2' },
+    title: { de: 'Deutsch für Zuwanderer', en: 'German for immigrants', fa: 'آلمانی برای مهاجران' },
     subtitle: { de: 'Berufssprachkurs', en: 'Vocational language course', fa: 'دورۀ زبان شغلی' },
   },
   {

@@ -9,5 +9,5 @@ export interface SkillGroup {
 // Typ für eine einzelne Sprache
 export interface LanguageSkill {
   name: Localized;
-  level: Localized; // z.B. "B1/B2 (GER)" oder "Muttersprache"
+  level: Localized; // z.B. "B2+ (GER)" oder "Muttersprache"
 }

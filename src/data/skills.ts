@@ -26,8 +26,9 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
+// \u200e hält das Pluszeichen in persischem Text rechts neben "B2"
 export const languageSkills: LanguageSkill[] = [
-  { name: { de: 'Deutsch', en: 'German', fa: 'آلمانی' }, level: { de: 'B1/B2 (GER)', en: 'B1/B2 (CEFR)', fa: 'B1/B2' } },
+  { name: { de: 'Deutsch', en: 'German', fa: 'آلمانی' }, level: { de: 'B2+ (GER)', en: 'B2+ (CEFR)', fa: 'B2+\u200e' } },
   { name: { de: 'Englisch', en: 'English', fa: 'انگلیسی' }, level: { de: 'Gut', en: 'Good', fa: 'خوب' } },
   { name: { de: 'Türkisch', en: 'Turkish', fa: 'ترکی' }, level: { de: 'Muttersprache', en: 'Native', fa: 'زبان مادری' } },
   { name: { de: 'Persisch', en: 'Persian', fa: 'فارسی' }, level: { de: 'Exzellente Kenntnisse', en: 'Excellent', fa: 'عالی' } },
