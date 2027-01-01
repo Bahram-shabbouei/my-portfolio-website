@@ -46,7 +46,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20' # Eine aktuelle LTS-Version ist gut
+          node-version: '24' # Node 20 wird nicht mehr mit Sicherheitsupdates versorgt
           cache: 'pnpm' # Aktiviert das Caching für pnpm, um zukünftige Läufe zu beschleunigen
 
       # Schritt 4: Alle Projektabhängigkeiten installieren
@@ -57,6 +57,9 @@ jobs:
       # Wenn dieser Schritt fehlschlägt, bricht der gesamte Workflow ab.
       - name: Run Linter for Code Quality
         run: pnpm run lint
+
+      - name: Run Tests
+        run: pnpm test
 
       # Schritt 6: Die statische Website bauen (führt 'pnpm run build' aus)
       # Dieser Befehl erstellt den 'dist'-Ordner
