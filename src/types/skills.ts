@@ -1,10 +1,9 @@
 // src/types/skills.ts
 
 // Typ für einen einzelnen technischen Skill mit einem Level von 0-100
-export interface TechSkill {
+export interface SkillGroup {
   name: string;
-  level: number; // Eine Zahl zwischen 0 und 100
-  levelText: string; // z.B. "gute Kenntnisse"
+  skills: string[];
 }
 
 // Typ für eine einzelne Sprache

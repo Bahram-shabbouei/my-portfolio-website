@@ -1,6 +1,7 @@
 // src/components/ProjectCard.tsx
 import React from 'react';
 import styles from './ProjectCard.module.css';
+import TagList from './TagList';
 import type { Project } from '../types/projects';
 
 interface ProjectCardProps {
@@ -19,6 +20,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           <strong>Rolle:</strong> {project.role}
         </p>
         <p className={styles.cardDescription}>{project.description}</p>
+        <TagList tags={project.technologies} />
         <div className={styles.cardActions}>
           {project.projectUrl && (
             <a href={project.projectUrl} className={styles.button} target="_blank" rel="noopener noreferrer">

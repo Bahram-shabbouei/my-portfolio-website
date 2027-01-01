@@ -1,5 +1,6 @@
 // src/components/TimelineItem.tsx
 import React from 'react';
+import Reveal from './Reveal';
 import styles from './TimelineItem.module.css';
 // Korrigierte Zeile
 import type { TimelineEvent } from '../types/timeline'; 
@@ -13,7 +14,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ event, position }) => {
   const containerClass = position === 'left' ? styles.left : styles.right;
 
   return (
-    <div className={`${styles.timelineItem} ${containerClass}`}>
+    <Reveal className={`${styles.timelineItem} ${containerClass}`}>
       <div className={styles.dot}></div>
       <div className={styles.content}>
         <div className={styles.date}>{event.date}</div>
@@ -23,7 +24,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ event, position }) => {
           <p className={styles.description}>{event.description}</p>
         )}
       </div>
-    </div>
+    </Reveal>
   );
 };
 

@@ -1,38 +1,37 @@
 // src/components/ProjectsSection.tsx
 import React from 'react';
 import ProjectCard from './ProjectCard';
+import Reveal from './Reveal';
 import styles from './ProjectsSection.module.css';
 import type { Project } from '../types/projects';
 
-// Projektdaten basierend auf deinem HTML-Beispiel
 const projects: Project[] = [
   {
     id: 1,
-    title: "Agile To-Do-Anwendung (Scrum-Projekt)",
-    role: "Lead-Entwickler (UI, State Management, CRUD)",
-    description: "Ein agiles Projekt zur Erstellung einer To-Do-Anwendung, das ich ganzheitlich entwickelte. Meine Aufgaben umfassten die Entwicklung von UI-Komponenten, die Verwaltung des Anwendungszustands und die Implementierung von CRUD-Operationen (Create, Read, Update, Delete) für Aufgaben. Das Projekt wurde nach den Prinzipien von Scrum mit Sprints, User Stories und einem Product Backlog durchgeführt.",
-    imageUrl:`${import.meta.env.BASE_URL}project-preview1.png`,
+    title: "Smart Productivity App",
+    role: "Full-Stack-Entwicklung (Abschlussprojekt bei Techstarter)",
+    description: "Eine To-Do-Anwendung mit serverloser API. Aufgaben lassen sich anlegen, bearbeiten und löschen, ein Dashboard zeigt Statistiken dazu. Die Daten liegen in Azure Cosmos DB.",
+    technologies: ["React", "JavaScript", "Azure Functions", "Cosmos DB", "Chart.js", "Docker"],
+    imageUrl: `${import.meta.env.BASE_URL}project-preview1.png`,
     repoUrl: "https://github.com/Bahram-shabbouei/my-smart-productivity-app"
   },
-
+  {
+    id: 3,
+    title: "Persönliche Portfolio-Website",
+    role: "Full-Stack-Entwicklung (eigenes Projekt)",
+    description: "Diese Webseite: ein React-Frontend und ein separates Express-Backend für das Kontaktformular. Das Backend prüft die Eingaben, begrenzt Missbrauch und leitet Nachrichten per E-Mail weiter. Jede Änderung wird über GitHub Actions automatisch geprüft und veröffentlicht.",
+    technologies: ["React", "TypeScript", "Vite", "Node.js", "Express", "GitHub Actions"],
+    imageUrl: `${import.meta.env.BASE_URL}project-preview2.png`,
+    repoUrl: "https://github.com/Bahram-shabbouei/my-portfolio-website"
+  },
   {
     id: 2,
-    title: "Project Night Crawler (Team-Projekt)",
-    role: "Backend-Entwickler (Python, Flask, MongoDB) ",
-    description: "Mitarbeit in einem Team zur Entwicklung einer Webanwendung mit einem Python-Backend. Meine Hauptverantwortung lag in der Implementierung von API-Endpunkten mit dem Flask-Framework und der Anbindung an eine MongoDB-Datenbank zur Datenpersistenz.",
-    imageUrl:`${import.meta.env.BASE_URL}project-preview3.png`,
-   // projectUrl: "https://Bahram-shabbouei.github.io/my-portfolio-website/", // Dein Live-Link
-    repoUrl: "https://github.com/MrRobob/Project-Night-Crawler" // Dein Repo-Link
-  },
-  // Hier könnten weitere Projekte hinzugefügt werden
-    {
-    id: 3,
-    title: "Persönliche Portfolio-Website (Dieses Projekt)",
-    role: "Full-Stack Entwickler (React, Node.js)",
-    description: "Eigenständige Konzeption und Entwicklung dieser Single-Page-Application. Das Frontend wurde mit React, TypeScript und Vite realisiert. Das separate Backend auf Basis von Node.js/Express prüft die Eingaben des Kontaktformulars, begrenzt Missbrauch und leitet Nachrichten per E-Mail weiter.",
-    imageUrl: `${import.meta.env.BASE_URL}project-preview2.png`,
-    //projectUrl: "https://bahram-shabbouei.github.io/my-portfolio-website/", // when Project deployed can be used. 
-    repoUrl: "https://github.com/Bahram-shabbouei/my-portfolio-website"
+    title: "Night Crawler (Team-Projekt)",
+    role: "Mitarbeit im Team (React, Flask)",
+    description: "Eine Webanwendung, die Stellenanzeigen sucht und verwaltet, gestartet von einem Kurskollegen. Ich habe an den Lesezeichen und Such-Alerts gearbeitet: an der Oberfläche in React und an der Flask-API, einschließlich Speicherung in MongoDB und E-Mail-Benachrichtigungen.",
+    technologies: ["React", "Python", "Flask", "MongoDB"],
+    imageUrl: `${import.meta.env.BASE_URL}project-preview3.png`,
+    repoUrl: "https://github.com/MrRobob/Project-Night-Crawler"
   },
 ];
 
@@ -40,7 +39,9 @@ const ProjectsSection: React.FC = () => {
   return (
     <div className={styles.projectsGrid}>
       {projects.map((project) => (
-        <ProjectCard key={project.id} project={project} />
+        <Reveal key={project.id}>
+          <ProjectCard project={project} />
+        </Reveal>
       ))}
     </div>
   );

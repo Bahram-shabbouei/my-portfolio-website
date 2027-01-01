@@ -25,3 +25,14 @@ body {
   padding-left: 1rem;
   padding-right: 1rem;
 }
+
+/* Weniger Bewegung, wenn im System so eingestellt */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}

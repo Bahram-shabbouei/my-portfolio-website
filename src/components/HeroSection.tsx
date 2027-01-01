@@ -1,5 +1,6 @@
 // src/components/HeroSection.tsx
 import React from 'react';
+import { Link } from 'react-router-dom';
 import styles from './HeroSection.module.css';
 import type { SocialLink } from '../types/socials.tsx';
 
@@ -19,6 +20,7 @@ const HeroSection: React.FC<HeroProps> = ({ name, title, intro, imageUrl, social
             <h1 className={styles.heroName}>{name}</h1>
             <h2 className={styles.heroTitle}>{title}</h2>
             <p className={styles.heroIntro}>{intro}</p>
+            <Link to={{ pathname: '/', hash: '#projekte' }} className={styles.heroButton}>Projekte ansehen</Link>
 
             {/* NEUER BLOCK FÜR SOCIAL MEDIA ICONS */}
             <div className={styles.heroSocials}>

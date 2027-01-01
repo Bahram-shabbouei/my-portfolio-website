@@ -21,18 +21,19 @@ import { FaLinkedin, FaGithub, FaXingSquare } from 'react-icons/fa';
 const heroData = {
   name: "Bahram Shabbouei Hagh",
   title: "Webentwickler & Elektroingenieur",
-  // Wir nehmen hier den ersten Satz aus deinem "Über mich"-Text als Intro
-  intro: "Als engagierter und zielstrebiger Fachmann mit einem soliden technischen Fundament, strebe ich danach, meine Karriere in der dynamischen Welt der Webentwicklung fortzusetzen.", imageUrl: `${import.meta.env.BASE_URL}portrait.jpg` };
+  intro: "Ich entwickle Webanwendungen mit React, TypeScript und Node.js. Als Elektroingenieur bringe ich technisches Verständnis und Genauigkeit mit.",
+  imageUrl: `${import.meta.env.BASE_URL}portrait.jpg`,
+};
 const aboutMeText = [
-  "Als engagierter und zielstrebiger Fachmann mit einem soliden technischen Fundament bin ich bestrebt, meine Karriere in der dynamischen Welt der Webentwicklung und Cloud-Technologien fortzusetzen. Ursprünglich als Elektroingenieur ausgebildet, habe ich wertvolle Erfahrungen in der Qualitätskontrolle und Projektüberwachung im Anlagenbau gesammelt und war verantwortlich für die termingerechte Umsetzung komplexer Vorhaben.",
-  "Meine ausgeprägte Leidenschaft für Technologie und digitale Innovation hat mich dazu bewogen, mich intensiv im Bereich der modernen Webentwicklung und Cloud-Technologien weiterzubilden. Aktuell vertiefe ich meine Kenntnisse bei Techstarter Berlin und arbeite aktiv daran, meine Fähigkeiten in diesem zukunftsorientierten Feld auszubauen.",
-  "Ich zeichne mich durch Geduld und Ausdauer bei der Bewältigung von Herausforderungen aus und bin ein überzeugter Teamplayer, der stets offen dafür ist, gemeinsam neue Wege zu erkunden und innovative Lösungen zu finden. Meine Zielstrebigkeit treibt mich an, kontinuierlich an meinen Zielen zu arbeiten und mich persönlich sowie beruflich weiterzuentwickeln.",
-  "Ich bin auf der Suche nach einer spannenden Position, in der ich meine technischen Fähigkeiten und meine ausgeprägte Lernbereitschaft einbringen kann, um wertvolle Beiträge zu leisten und mich langfristig in einem innovativen Umfeld zu etablieren."
+  "Ich bin Webentwickler und Elektroingenieur. Von September 2024 bis September 2025 habe ich bei Techstarter in Berlin eine Weiterbildung in Webentwicklung und Cloud absolviert.",
+  "In meinen Projekten baue ich Oberflächen mit React, entwickle APIs mit Node.js und Flask und nutze Cloud-Dienste von Azure. Auch diese Webseite ist eines davon: mit React-Frontend, eigenem Express-Backend und automatischem Deployment.",
+  "Zuvor habe ich mehrere Jahre in der Qualitätskontrolle und Projektüberwachung im Anlagenbau gearbeitet. Von dort bringe ich Sorgfalt, Ausdauer und Erfahrung in der Teamarbeit mit. Mein berufliches Ziel ist die Webentwicklung."
 ];
 
 const ausbildungsEvents: TimelineEvent[] = [
-  { id: 1, date: "2024/09 - bis jetzt", title: "Weiterbildung in Webentwicklung & Cloud", subtitle: "Techstarter GmbH, Berlin" },
-  { id: 2, date: "2023/05 - 2023/07", title: "Deutsch für den Beruf CEF B2+", subtitle: "Weiterbildung" },
+  { id: 13, date: "01/2026 - 07/2026", title: "Weiterbildung in Sprinklertechnik", subtitle: "Weiterbildung" },
+  { id: 1, date: "09/2024 - 09/2025", title: "Weiterbildung in Webentwicklung & Cloud", subtitle: "Techstarter GmbH, Berlin" },
+  { id: 2, date: "05/2023 - 07/2023", title: "Deutsch für den Beruf CEF B2+", subtitle: "Weiterbildung" },
   { id: 3, date: "03/2023 - 06/2023", title: "Computerkurs ReDI school basic 2", subtitle: "ReDI School of Digital Integration" },
   { id: 4, date: "09/2022 - 11/2022", title: "Computerkurs für die Mittelstufe", subtitle: "Weiterbildung" },
   { id: 5, date: "04/2022 - 06/2022", title: "Computer Anfängerkurs", subtitle: "Weiterbildung" },
@@ -46,6 +47,7 @@ const ausbildungsEvents: TimelineEvent[] = [
 ];
 
 const berufserfahrungEvents: TimelineEvent[] = [
+    { id: 6, date: "07/2026 - heute", title: "Sprinklertechnik", subtitle: "Montage und Wartung" },
     { id: 1, date: "01/2024 - 08/2024", title: "Arzneimittellieferant", subtitle: "Selbstständig" },
     { id: 2, date: "03/2018", title: "Praktikum bei SBH Nord Betriebsstätte Berlin", subtitle: "Praktikum" },
     { id: 3, date: "08/2014 - 08/2015", title: "Barista, Monteur (Türkei)", subtitle: "Diverse Tätigkeiten" },
@@ -84,21 +86,21 @@ const PortfolioPage: React.FC = () => {
           {aboutMeText.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
         </div>
       </Section>
-      <Section title="Ausbildung" id="ausbildung">
-        <Timeline events={ausbildungsEvents} />
-      </Section>
-      <Section title="Berufserfahrung" id="berufserfahrung">
-        <Timeline events={berufserfahrungEvents} />
+      <Section title="Projekte" id="projekte">
+        <div className="container">
+          <ProjectsSection />
+        </div>
       </Section>
       <Section title="Fähigkeiten" id="faehigkeiten">
         <div className="container">
           <SkillsSection />
         </div>
       </Section>
-      <Section title="Projekte" id="projekte">
-        <div className="container">
-          <ProjectsSection />
-        </div>
+      <Section title="Berufserfahrung" id="berufserfahrung">
+        <Timeline events={berufserfahrungEvents} />
+      </Section>
+      <Section title="Ausbildung" id="ausbildung">
+        <Timeline events={ausbildungsEvents} />
       </Section>
       <Section title="Kontakt" id="kontakt">
         <div className={`${styles.contactIntro} container`}>
@@ -106,7 +108,7 @@ const PortfolioPage: React.FC = () => {
             <p>Hinterlassen Sie einfach Ihren Namen und Ihre E-Mail.</p>
             <ShortContactForm /> 
             <h3 className={styles.marginTop2rem}>Möchten Sie mir Ihr Anliegen detaillierter mitteilen?</h3>
-            <p>Nutzen Sie das vollständige Formular auf unserer Kontaktseite.</p>
+            <p>Nutzen Sie das vollständige Formular auf der Kontaktseite.</p>
             <Link to="/kontakt" className={styles.fullContactLink}>
                 Zum detaillierten Kontaktformular
             </Link>

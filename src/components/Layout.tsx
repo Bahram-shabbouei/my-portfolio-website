@@ -10,10 +10,10 @@ import { FaBars, FaGithub, FaLinkedin, FaTimes, FaXingSquare } from 'react-icons
 // === DATEN AN EINER STELLE ===
 const navLinks = [
   { href: "#ueber-mich", label: "Über mich" },
-  { href: "#ausbildung", label: "Ausbildung" },
-  { href: "#berufserfahrung", label: "Berufserfahrung" },
-  { href: "#faehigkeiten", label: "Fähigkeiten" },
   { href: "#projekte", label: "Projekte" },
+  { href: "#faehigkeiten", label: "Fähigkeiten" },
+  { href: "#berufserfahrung", label: "Berufserfahrung" },
+  { href: "#ausbildung", label: "Ausbildung" },
   { href: "#kontakt", label: "Kontakt" },
 ];
 
