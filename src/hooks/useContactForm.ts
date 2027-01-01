@@ -8,6 +8,9 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 // So lange dauert eine normale Antwort höchstens. Danach startet der Server vermutlich gerade.
 const SLOW_AFTER_MS = 4000;
 
+// Der schlafende Server braucht bis zu einer Minute zum Starten. Danach gilt die Anfrage als gescheitert.
+const REQUEST_TIMEOUT_MS = 90_000;
+
 // Definiert die Struktur der Formulardaten.
 // Optionale Felder sind mit '?' markiert.
 interface FormState {
@@ -118,6 +121,7 @@ export const useContactForm = (initialState: FormState) => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(formData), // Wandelt das JavaScript-Objekt in einen JSON-Text um
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
 
       // Prüfe, ob die Server-Antwort einen Fehler anzeigt (z.B. Status 400 oder 500)
