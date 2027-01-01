@@ -1,4 +1,5 @@
 // src/types/contact.ts
+import type { Texts } from '../i18n/texts/de';
 
 export interface ContactData {
   name: string;
@@ -9,6 +10,9 @@ export interface ContactData {
   website?: string; // Bot-Falle, siehe Honeypot.tsx
 }
 
-export type ContactErrors = Partial<Record<keyof ContactData, string>>;
+export type InputError = keyof Texts['inputErrors'];
+export type SendError = keyof Texts['sendErrors'];
 
-export type SubmitStatus = { kind: 'success' } | { kind: 'error'; text: string } | null;
+export type ContactErrors = Partial<Record<keyof ContactData, InputError>>;
+
+export type SubmitStatus = { kind: 'success' } | { kind: 'error'; reason: SendError } | null;

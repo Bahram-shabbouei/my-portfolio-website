@@ -21,6 +21,7 @@ const FormField: React.FC<FormFieldProps> = ({ id, label, error, type = 'text', 
     ...field,
     id,
     className: `${styles.input} ${rows ? styles.textarea : ''} ${error ? styles.inputError : ''}`,
+    dir: type === 'text' ? undefined : 'ltr', // E-Mail und Telefon auch im Persischen von links nach rechts
     'aria-invalid': Boolean(error),
     'aria-describedby': error ? errorId : undefined,
   };

@@ -1,5 +1,6 @@
 // src/components/Honeypot.tsx
 import React from 'react';
+import { useLanguage } from '../i18n/useLanguage';
 import styles from './ContactForm.module.css';
 
 interface HoneypotProps {
@@ -8,13 +9,17 @@ interface HoneypotProps {
 }
 
 /** Für Menschen unsichtbares Feld. Einfache Bots füllen es aus, das Backend verwirft dann die Nachricht. */
-const Honeypot: React.FC<HoneypotProps> = ({ value, onChange }) => (
-  <div className={styles.honeypot} aria-hidden="true">
-    <label>
-      Bitte leer lassen
-      <input type="text" name="website" value={value} onChange={onChange} tabIndex={-1} autoComplete="off" />
-    </label>
-  </div>
-);
+const Honeypot: React.FC<HoneypotProps> = ({ value, onChange }) => {
+  const { t } = useLanguage();
+
+  return (
+    <div className={styles.honeypot} aria-hidden="true">
+      <label>
+        {t.form.leaveEmpty}
+        <input type="text" name="website" value={value} onChange={onChange} tabIndex={-1} autoComplete="off" />
+      </label>
+    </div>
+  );
+};
 
 export default Honeypot;

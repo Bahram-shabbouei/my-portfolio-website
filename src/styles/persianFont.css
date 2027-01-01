@@ -1,0 +1,23 @@
+/* src/styles/persianFont.css */
+/*
+ * Lotus-Schrift für persische Texte, Lizenz in assets/fonts/OFL.txt.
+ * unicode-range: nur persische Zeichen, deshalb laden andere Sprachen die Dateien nie.
+ * size-adjust: die Schrift ist von Natur aus klein und wird an die lateinische angeglichen.
+ */
+@font-face {
+  font-family: 'Portfolio Naskh';
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 136%;
+  src: url('../assets/fonts/portfolio-naskh-regular.woff2') format('woff2');
+  unicode-range: U+AB, U+BB, U+600-6FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+  font-family: 'Portfolio Naskh';
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 136%;
+  src: url('../assets/fonts/portfolio-naskh-bold.woff2') format('woff2');
+  unicode-range: U+AB, U+BB, U+600-6FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}

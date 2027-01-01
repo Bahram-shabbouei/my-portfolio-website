@@ -1,12 +1,13 @@
 // src/types/skills.ts
+import type { Localized } from '../i18n/languages';
 
 export interface SkillGroup {
-  name: string;
-  skills: string[];
+  name: Localized;
+  skills: Localized[];
 }
 
 // Typ für eine einzelne Sprache
 export interface LanguageSkill {
-  name: string;
-  level: string; // z.B. "B1/B2 (GER)" oder "Muttersprache"
+  name: Localized;
+  level: Localized; // z.B. "B1/B2 (GER)" oder "Muttersprache"
 }

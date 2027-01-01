@@ -78,6 +78,14 @@ jobs:
       - name: Add SPA fallback
         run: cp dist/index.html dist/404.html
 
+      # Ohne eigene Datei käme jede Unterseite mit dem Status 404, z.B. beim Teilen auf LinkedIn
+      - name: Add a file for every page
+        run: |
+          for page in kontakt datenschutz en en/kontakt en/datenschutz fa fa/kontakt fa/datenschutz; do
+            mkdir -p "dist/$page"
+            cp dist/index.html "dist/$page/index.html"
+          done
+
       # Schritt 7: GitHub Pages für das Artefakt-Upload vorbereiten
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

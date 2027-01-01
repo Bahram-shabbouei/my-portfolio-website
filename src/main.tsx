@@ -1,7 +1,9 @@
 // src/main.tsx
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import './styles/persianFont.css';
 import App from './App.tsx';
+import { openStoredLanguage } from './i18n/storedLanguage';
 import './styles/global.css';
 
 // Muss zur id in index.html passen
@@ -30,4 +32,5 @@ function renderApp(rootElement: HTMLElement): void {
   );
 }
 
+openStoredLanguage(import.meta.env.BASE_URL);
 renderApp(getRootElement());

@@ -90,7 +90,7 @@
 /* Aus dem sichtbaren Bereich geschoben, siehe Honeypot.tsx */
 .honeypot {
   position: absolute;
-  left: -9999px;
+  inset-inline-start: -9999px;
 }
 
 .waitHint,

@@ -18,25 +18,25 @@
   transition: background-color 0.25s, transform 0.25s;
 }
 
-/* Positionierung für linke Einträge */
+/* "left" und "right" gelten für Deutsch und Englisch, im Persischen ist alles gespiegelt */
 .left {
-  left: 0;
-  text-align: right;
+  inset-inline-start: 0;
+  text-align: end;
 }
 
 /* Positionierung für rechte Einträge */
 .right {
-  left: 50%;
+  inset-inline-start: 50%;
 }
 
 /* Positionierung des Punktes für linke Einträge */
 .left .dot {
-  right: -10px; /* Positioniert den Punkt auf der Mittellinie */
+  inset-inline-end: -10px; /* Positioniert den Punkt auf der Mittellinie */
 }
 
 /* Positionierung des Punktes für rechte Einträge */
 .right .dot {
-  left: -10px; /* Positioniert den Punkt auf der Mittellinie */
+  inset-inline-start: -10px; /* Positioniert den Punkt auf der Mittellinie */
 }
 
 .content {
@@ -73,6 +73,11 @@
   margin-top: 10px;
 }
 
+/* Persisch kennt keine Kursivschrift */
+.subtitle:lang(fa) {
+  font-style: normal;
+}
+
 /* Pfeil für die Content-Boxen */
 .content::after {
   content: '';
@@ -84,13 +89,13 @@
 }
 
 .left .content::after {
-  right: -20px;
-  border-left-color: white;
+  inset-inline-end: -20px;
+  border-inline-start-color: white;
 }
 
 .right .content::after {
-  left: -20px;
-  border-right-color: white;
+  inset-inline-start: -20px;
+  border-inline-end-color: white;
 }
 
 /* Beim Überfahren hebt sich die Box ab und der Punkt füllt sich */
@@ -110,19 +115,19 @@
 @media screen and (max-width: 768px) {
   .timelineItem {
     width: 100%;
-    padding-left: 70px;
-    padding-right: 25px;
-    text-align: left; /* Alles linksbündig auf mobil */
+    padding-inline-start: 70px;
+    padding-inline-end: 25px;
+    text-align: start; /* Alles am Zeilenanfang auf mobil */
   }
 
   .left, .right {
-    left: 0;
+    inset-inline-start: 0;
   }
 
   .left .dot,
   .right .dot {
-    right: auto;
-    left: 20px; /* Punkt auf die linke Seite verschieben */
+    inset-inline-end: auto;
+    inset-inline-start: 20px; /* Punkt auf die linke Seite verschieben */
   }
 
   .content {
@@ -131,8 +136,8 @@
   }
 
   .content::after {
-    left: -20px;
-    border-right-color: white;
-    border-left-color: transparent;
+    inset-inline-start: -20px;
+    border-inline-end-color: white;
+    border-inline-start-color: transparent;
   }
 }

@@ -1,0 +1,76 @@
+// src/i18n/texts/fa.ts
+// Bitte "ۀ" als ein Zeichen (U+06C0) schreiben, sonst zeigt die Schrift das Hamza in fetten Texten falsch an.
+import type { Texts } from './de';
+
+export const fa: Texts = {
+  pageTitle: 'بهرام شب بوئی حق – نمونه‌کارها',
+  nav: {
+    about: 'دربارۀ من',
+    projects: 'پروژه‌ها',
+    skills: 'مهارت‌ها',
+    experience: 'سوابق کاری',
+    education: 'تحصیلات',
+    contact: 'تماس',
+    openMenu: 'باز کردن منو',
+    closeMenu: 'بستن منو',
+    chooseLanguage: 'انتخاب زبان',
+    privacy: 'حریم خصوصی',
+  },
+  hero: {
+    portraitAlt: 'عکس',
+    viewProjects: 'دیدن پروژه‌ها',
+    visitProfile: (network) => `پروفایل من در ${network}`,
+  },
+  projects: {
+    role: 'نقش من',
+    previewAlt: 'تصویر پیش‌نمایش',
+    open: 'دیدن پروژه',
+    repository: 'کد در GitHub',
+  },
+  skills: {
+    technical: 'مهارت‌های فنی',
+    languages: 'زبان‌ها',
+  },
+  contact: {
+    shortTitle: 'سؤال کوتاهی دارید؟',
+    shortText: 'فقط نام و ایمیل خود را بنویسید.',
+    fullTitle: 'می‌خواهید بیشتر توضیح دهید؟',
+    fullText: 'از فرم کامل در صفحۀ تماس استفاده کنید.',
+    fullLink: 'رفتن به فرم کامل تماس',
+    pageTitle: 'فرم کامل تماس',
+    pageIntro: 'لطفاً موضوع خود را با جزئیات بنویسید. در اولین فرصت پاسخ می‌دهم.',
+    back: '→ بازگشت به صفحۀ اصلی',
+  },
+  form: {
+    name: 'نام',
+    email: 'ایمیل',
+    phone: 'تلفن (اختیاری)',
+    address: 'نشانی (اختیاری)',
+    message: 'پیام',
+    sendShort: 'ارسال درخواست',
+    sendFull: 'ارسال پیام',
+    sending: 'در حال ارسال...',
+    slow: 'سرور در حال روشن شدن است. ممکن است تا یک دقیقه طول بکشد. لطفاً صفحه را نبندید.',
+    sentShort: 'سپاسگزارم، درخواست شما ارسال شد!',
+    sentFull: 'سپاسگزارم! پیام شما با موفقیت ارسال شد.',
+    privacyBefore: 'از اطلاعات شما فقط برای پاسخ به درخواستتان استفاده می‌شود. توضیح بیشتر در',
+    privacyLink: 'صفحۀ حریم خصوصی',
+    leaveEmpty: 'لطفاً خالی بگذارید',
+  },
+  inputErrors: {
+    nameMissing: 'لطفاً نام خود را بنویسید.',
+    nameInvalid: 'لطفاً یک نام معتبر و بدون علامت‌های خاص بنویسید.',
+    emailMissing: 'لطفاً ایمیل خود را بنویسید.',
+    emailInvalid: 'لطفاً یک ایمیل معتبر بنویسید.',
+    messageMissing: 'لطفاً پیام خود را بنویسید.',
+    messageTooShort: 'پیام باید دست‌کم ۱۰ نویسه باشد.',
+  },
+  sendErrors: {
+    tooManyRequests: 'در حال حاضر درخواست‌های زیادی رسیده است. لطفاً حدود ۱۵ دقیقۀ دیگر دوباره امتحان کنید.',
+    invalidInput: 'سرور اطلاعات شما را نپذیرفت. لطفاً نوشته‌های خود را بررسی کنید.',
+    noConnection: 'ارتباط با سرور برقرار نشد. لطفاً اینترنت خود را بررسی کنید و دوباره امتحان کنید.',
+    timeout: 'سرور فعلاً پاسخ نمی‌دهد. لطفاً چند دقیقۀ دیگر دوباره امتحان کنید.',
+    unknown: 'درخواست شما فعلاً ارسال نشد. لطفاً بعداً دوباره امتحان کنید.',
+  },
+  privacyTitle: 'حریم خصوصی',
+};

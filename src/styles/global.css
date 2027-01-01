@@ -16,6 +16,18 @@ body {
   color: #16284bf2;
 }
 
+/* Lateinische Wörter wie "React" behalten die normale Schrift, siehe persianFont.css */
+:lang(fa) body {
+  font-family: 'Portfolio Naskh', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Tahoma, sans-serif;
+  line-height: 1.8;
+}
+
+:lang(fa) button,
+:lang(fa) input,
+:lang(fa) textarea {
+  font-family: inherit;
+}
+
 /* Begrenzt die Breite des Inhalts und zentriert ihn */
 .container {
   width: 100%;

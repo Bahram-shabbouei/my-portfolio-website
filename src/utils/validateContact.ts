@@ -1,32 +1,30 @@
 // src/utils/validateContact.ts
-import type { ContactData, ContactErrors } from '../types/contact';
+import type { ContactData, ContactErrors, InputError } from '../types/contact';
 
-const MIN_MESSAGE_LENGTH = 10;
+const MIN_MESSAGE_LENGTH = 10; // steht auch im Text messageTooShort jeder Sprache
 const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
 // Muss zur Prüfung im Backend (validation.ts) passen.
 // Buchstaben aller Sprachen (auch persisch mit Halbabstand), dazu Zeichen wie in "O'Neil", "Müller-Lüdenscheidt" oder "Meyer & Co."
 const NAME_PATTERN = /^[\p{L}\p{M}\p{N}\u200c .,'’&()-]+$/u;
 const TWO_LETTERS = /\p{L}.*\p{L}/u;
 
-function getNameError(name: string): string | undefined {
+function getNameError(name: string): InputError | undefined {
   const text = name.trim();
-  if (!text) return 'Name ist ein Pflichtfeld.';
-  if (!NAME_PATTERN.test(text) || !TWO_LETTERS.test(text)) return 'Bitte geben Sie einen gültigen Namen ohne Sonderzeichen ein.';
+  if (!text) return 'nameMissing';
+  if (!NAME_PATTERN.test(text) || !TWO_LETTERS.test(text)) return 'nameInvalid';
   return undefined;
 }
 
-function getEmailError(email: string): string | undefined {
-  if (!email.trim()) return 'E-Mail ist ein Pflichtfeld.';
-  if (!EMAIL_PATTERN.test(email)) return 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+function getEmailError(email: string): InputError | undefined {
+  if (!email.trim()) return 'emailMissing';
+  if (!EMAIL_PATTERN.test(email)) return 'emailInvalid';
   return undefined;
 }
 
-function getMessageError(message: string): string | undefined {
+function getMessageError(message: string): InputError | undefined {
   const text = message.trim();
-  if (!text) return 'Nachricht ist ein Pflichtfeld.';
-  if (text.length < MIN_MESSAGE_LENGTH) {
-    return `Die Nachricht muss mindestens ${MIN_MESSAGE_LENGTH} Zeichen lang sein.`;
-  }
+  if (!text) return 'messageMissing';
+  if (text.length < MIN_MESSAGE_LENGTH) return 'messageTooShort';
   return undefined;
 }
 
