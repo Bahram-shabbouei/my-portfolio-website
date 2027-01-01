@@ -1,0 +1,36 @@
+/* src/pages/FullContactPage.module.css */
+.intro {
+  margin-bottom: 2rem;
+  color: #475569;
+}
+
+.formPanel {
+  margin-bottom: 2.5rem;
+  padding: 2.5rem;
+  background-color: #e9e4e456;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+.back {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.backLink {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  background-color: #0369a1;
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(3, 105, 161, 0.2), 0 2px 4px -2px rgba(3, 105, 161, 0.2);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.backLink:hover {
+  background-color: #0284c7;
+  box-shadow: 0 10px 15px -3px rgba(3, 105, 161, 0.3), 0 4px 6px -4px rgba(3, 105, 161, 0.3);
+  transform: translateY(-2px);
+}

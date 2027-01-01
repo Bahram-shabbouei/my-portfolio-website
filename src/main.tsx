@@ -4,15 +4,8 @@ import ReactDOM from 'react-dom/client';
 import App from './App.tsx';
 import './styles/global.css';
 
-// Die Root-Element-ID in der index.html. Wird als benannte Konstante
-// gespeichert, damit bei einer Änderung der HTML-Struktur nur eine
-// Stelle angepasst werden muss.
-
+// Muss zur id in index.html passen
 const ROOT_ELEMENT_ID = 'root';
-
-// Die Root-Element-ID in der index.html. Wird als benannte Konstante
-// gespeichert, damit bei einer Änderung der HTML-Struktur nur eine
-// Stelle angepasst werden muss.
 
 function getRootElement(): HTMLElement {
   const element = document.getElementById(ROOT_ELEMENT_ID);

@@ -1,13 +1,10 @@
-// src/components/Layout.tsx (FINALE VERSION)
+// src/components/Layout.tsx
 import React, { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigationType } from 'react-router-dom';
+import { FaBars, FaTimes } from 'react-icons/fa';
+import SocialLinks from './SocialLinks';
 import styles from './Layout.module.css';
 
-// Importiere die Icons und den Typ
-import type { SocialLink } from '../types/socials';
-import { FaBars, FaGithub, FaLinkedin, FaTimes, FaXingSquare } from 'react-icons/fa';
-
-// === DATEN AN EINER STELLE ===
 const navLinks = [
   { href: "#ueber-mich", label: "Über mich" },
   { href: "#projekte", label: "Projekte" },
@@ -15,12 +12,6 @@ const navLinks = [
   { href: "#berufserfahrung", label: "Berufserfahrung" },
   { href: "#ausbildung", label: "Ausbildung" },
   { href: "#kontakt", label: "Kontakt" },
-];
-
-const socialLinks: SocialLink[] = [
-  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/bahram-shabbouei-hagh-31696890/', icon: FaLinkedin },
-  { name: 'GitHub', url: 'https://github.com/Bahram-shabbouei', icon: FaGithub },
-  { name: 'Xing', url: 'https://www.xing.com/profile/Bahram_ShabboueiHagh/web_profiles/', icon: FaXingSquare }
 ];
 
 const Layout: React.FC = () => {
@@ -66,20 +57,7 @@ const Layout: React.FC = () => {
             ))}
           </ul>
           <div className={styles.navSocials}>
-            {socialLinks.map((link) => (
-              <a 
-                key={link.name} 
-                href={link.url} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                // HINZUGEFÜGT für Barrierefreiheit und Tooltips
-                aria-label={`Besuche mein ${link.name} Profil`}
-                title={link.name}
-                className={styles.socialIconLink}
-              >
-                <link.icon />
-              </a>
-            ))}
+            <SocialLinks linkClassName={styles.socialIconLink} />
           </div>
         </nav>
       </header>
@@ -89,11 +67,7 @@ const Layout: React.FC = () => {
       <footer className={styles.footer}>
         <div className="container">
           <div className={styles.footerSocials}>
-             {socialLinks.map((link) => (
-                <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer" title={link.name} aria-label={`Besuche mein ${link.name} Profil`}>
-                    <link.icon />
-                </a>
-            ))}
+            <SocialLinks />
           </div>
           <p>© {new Date().getFullYear()} Bahram Shabbouei Hagh.</p>
           <Link to="/datenschutz" className={styles.footerLink}>Datenschutz</Link>
@@ -102,4 +76,5 @@ const Layout: React.FC = () => {
     </div>
   );
 };
+
 export default Layout;

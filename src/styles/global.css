@@ -12,11 +12,11 @@ html {
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.6;
-  background-color: #6f7378; /* Ein sehr helles Grau, ähnlich wie Tailwind's "slate-50" */
-  color: #16284bf2; /* Ein dunkles Grau/Schwarz, ähnlich wie Tailwind's "slate-900" */
+  background-color: #6f7378;
+  color: #16284bf2;
 }
 
-/* Hilfsklasse, die wir später für Container verwenden können */
+/* Begrenzt die Breite des Inhalts und zentriert ihn */
 .container {
   width: 100%;
   max-width: 1100px; /* Maximale Breite für den Inhalt */

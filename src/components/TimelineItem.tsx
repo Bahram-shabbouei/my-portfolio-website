@@ -2,8 +2,8 @@
 import React from 'react';
 import Reveal from './Reveal';
 import styles from './TimelineItem.module.css';
-// Korrigierte Zeile
-import type { TimelineEvent } from '../types/timeline'; 
+import type { TimelineEvent } from '../types/timeline';
+
 interface TimelineItemProps {
   event: TimelineEvent;
   position: 'left' | 'right'; // Wir geben die Position explizit vor

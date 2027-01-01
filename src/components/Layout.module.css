@@ -1,4 +1,4 @@
-/* src/components/Layout.module.css (AKTUALISIERTE VERSION) */
+/* src/components/Layout.module.css */
 
 .header {
   position: sticky;
@@ -57,12 +57,12 @@
   transform-origin: bottom left;
 }
 
-/* NEU: Stile für die Seitenbereiche der Navigation */
+/* Stile für die Seitenbereiche der Navigation */
 .navSide {
   flex: 1; /* Nimmt den verfügbaren Platz ein */
 }
 
-/* NEU: Stile für die Social-Icons in der Navigation */
+/* Stile für die Social-Icons in der Navigation */
 .navSocials {
   display: flex;
   justify-content: flex-end; /* Richtet die Icons rechts aus */
@@ -83,7 +83,7 @@
   transform: scale(1.1);
 }
 
-/* Footer-Stile bleiben größtenteils gleich */
+/* Footer */
 .footer {
   background-color: #0f172a;
   color: #cbd5e1;

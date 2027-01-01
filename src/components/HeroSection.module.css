@@ -16,9 +16,6 @@
   object-fit: cover;
   transition: transform 0.35s ease-out, box-shadow 0.35s ease-out;
 }
-/* ... (und die restlichen Stile für .heroName und .heroTitle) */
-
-/* ... (deine bestehenden Klassen wie .heroContainer, .profileImage etc.) */
 
 .heroSocials {
   margin-top: 1.5rem;

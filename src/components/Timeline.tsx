@@ -2,8 +2,8 @@
 import React from 'react';
 import styles from './Timeline.module.css';
 import TimelineItem from './TimelineItem';
-// Korrigierte Zeile
-import type { TimelineEvent } from '../types/timeline'; 
+import type { TimelineEvent } from '../types/timeline';
+
 interface TimelineProps {
   events: TimelineEvent[];
 }

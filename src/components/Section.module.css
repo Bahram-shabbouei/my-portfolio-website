@@ -8,7 +8,7 @@
 
 /* Jede zweite Sektion bekommt einen anderen Hintergrund für besseren Kontrast */
 .section:nth-child(even) {
-  background-color: #f8fafc; /* Das gleiche Hellgrau wie der Body */
+  background-color: #f8fafc;
 }
 
 .sectionTitle {
@@ -18,5 +18,3 @@
   hyphens: auto; /* Lange Titel wie "Datenschutzerklärung" auf schmalen Handys trennen */
   margin-bottom: 3rem; /* Abstand zwischen Titel und Inhalt */
 }
-
-/* .sectionContent styles can be added here if needed in the future */

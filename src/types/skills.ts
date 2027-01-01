@@ -1,6 +1,5 @@
 // src/types/skills.ts
 
-// Typ für einen einzelnen technischen Skill mit einem Level von 0-100
 export interface SkillGroup {
   name: string;
   skills: string[];
